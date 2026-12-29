@@ -10,4 +10,14 @@ public class SecurityController {
 	public String welcome() {
 		return "welcome to spring security";
 	}
+	
+	@GetMapping("/hello")
+	public String hello() {
+		return "hello";
+	}
+	
+	@GetMapping("/bye")
+	public String bye() {
+		return "bye";
+	}
 }
