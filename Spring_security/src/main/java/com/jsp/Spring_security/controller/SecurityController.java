@@ -1,10 +1,19 @@
 package com.jsp.Spring_security.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.jsp.Spring_security.entity.Users;
+import com.jsp.Spring_security.service.UsersService;
 
 @RestController
 public class SecurityController {
+	
+	@Autowired
+	UsersService service;
 	
 	@GetMapping("/wel")
 	public String welcome() {
@@ -19,5 +28,10 @@ public class SecurityController {
 	@GetMapping("/bye")
 	public String bye() {
 		return "bye";
+	}
+	
+	@PostMapping("/save")
+	public Users save(@RequestBody Users user) {
+		return service.save(user);
 	}
 }
