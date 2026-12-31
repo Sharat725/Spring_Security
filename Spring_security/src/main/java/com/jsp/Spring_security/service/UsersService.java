@@ -17,6 +17,9 @@ public class UsersService {
 	PasswordEncoder encoder;
 	
 	public Users save(Users user) {
+		if(repo.existsByUname(user.getUname())) {
+			throw new RuntimeException("User already exist");
+		}
 		user.setPassword(encoder.encode(user.getPassword()));
 		return repo.save(user);
 	}

@@ -15,6 +15,8 @@ public class SecurityConfig {
 	public SecurityFilterChain chain(HttpSecurity http) {
 		http.csrf(csrf->csrf.disable());
 		http.authorizeHttpRequests(auth->auth.requestMatchers("/wel","/bye","/save").permitAll()
+				.requestMatchers("/update","/delete").hasRole("admin")
+				.requestMatchers("/view").hasAnyRole("admin","user")
 				.anyRequest().authenticated());
 		http.httpBasic(Customizer.withDefaults());
 		return http.build();

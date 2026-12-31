@@ -34,4 +34,19 @@ public class SecurityController {
 	public Users save(@RequestBody Users user) {
 		return service.save(user);
 	}
+	
+	@GetMapping("/update")
+	public String update() {
+		return "Data updated";
+	}
+	
+	@GetMapping("/delete")
+	public String delete() {
+		return "Data deleted";
+	}
+	
+	@GetMapping("/view")
+	public String view() {
+		return "Data view";
+	}
 }

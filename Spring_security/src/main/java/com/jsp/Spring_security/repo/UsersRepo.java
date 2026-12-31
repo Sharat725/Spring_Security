@@ -8,4 +8,6 @@ import com.jsp.Spring_security.entity.Users;
 
 public interface UsersRepo extends JpaRepository<Users, Integer>{
 	Optional<Users> findByUname(String username);
+	
+	boolean existsByUname(String username);
 }
